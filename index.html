@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Advanced Scientific Calculator with LaTeX rendering">
+    <meta name="keywords" content="calculator, scientific, math, LaTeX, responsive">
+    <title>Scientific Calculator</title>
+    
+    <!-- MathJax Configuration (must be before MathJax script) -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+
+    <!-- MathJax 3.x for LaTeX rendering -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Math.js for symbolic mathematics -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+
+    <!-- Plotly.js for graphing -->
+    <script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <!-- Header with theme toggle -->
+        <header class="calculator-header">
+            <h1>Scientific Calculator</h1>
+            <div class="header-controls">
+                <button class="angle-mode-toggle" id="angleModeToggle" aria-label="Toggle degree/radian mode">
+                    <span class="angle-mode-text">DEG</span>
+                </button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Display Area -->
+        <div class="display-container">
+            <!-- Input Display -->
+            <div class="input-display" id="inputDisplay">
+                <div class="latex-input" id="latexInput">$$0$$</div>
+            </div>
+            
+            <!-- Output Display -->
+            <div class="output-display" id="outputDisplay">
+                <div class="latex-output" id="latexOutput">$$0$$</div>
+            </div>
+            
+            <!-- Error Display -->
+            <div class="error-display" id="errorDisplay" style="display: none;">
+                <span class="error-message" id="errorMessage"></span>
+            </div>
+        </div>
+
+        <!-- Advanced Operations Panel -->
+        <div class="advanced-panel" id="advancedPanel" style="display: none;">
+            <div class="panel-header">
+                <h3>Advanced Calculus Operations</h3>
+                <button class="btn close-panel-btn" id="closePanelBtn">×</button>
+            </div>
+
+            <div class="calculus-operations">
+                <div class="operation-group">
+                    <h4>Calculus</h4>
+                    <div class="operation-buttons">
+                        <button class="btn calculus-btn" data-operation="derivative">d/dx</button>
+                        <button class="btn calculus-btn" data-operation="integral">∫</button>
+                        <button class="btn calculus-btn" data-operation="definite-integral">∫[a,b]</button>
+                        <button class="btn calculus-btn" data-operation="limit">lim</button>
+                    </div>
+                </div>
+
+                <div class="operation-group">
+                    <h4>Series & Products</h4>
+                    <div class="operation-buttons">
+                        <button class="btn calculus-btn" data-operation="summation">Σ</button>
+                        <button class="btn calculus-btn" data-operation="product">Π</button>
+                    </div>
+                </div>
+
+                <div class="operation-input">
+                    <label for="calculusInput">Expression:</label>
+                    <input type="text" id="calculusInput" placeholder="Enter expression (e.g., x^2, sin(x))" autocomplete="off" spellcheck="false">
+                    <div class="input-params" id="inputParams" style="display: none;">
+                        <!-- Dynamic parameter inputs will be added here -->
+                    </div>
+                    <button class="btn calculate-btn" id="calculateCalculusBtn">Calculate</button>
+                </div>
+
+                <div class="calculus-result" id="calculusResult" style="display: none;">
+                    <h4>Result:</h4>
+                    <div class="result-display" id="calculusResultDisplay"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculator Keyboard -->
+        <div class="keyboard-container">
+            <!-- Control Row with Advanced Operations and Graph buttons -->
+            <div class="keyboard-row">
+                <button class="btn special-btn" id="advancedBtn">Calculus</button>
+                <button class="btn special-btn" id="graphBtn">Graph</button>
+                <button class="btn clear-btn" id="clearBtn">C</button>
+                <button class="btn backspace-btn" id="backspaceBtn">⌫</button>
+                <button class="btn operator-btn" data-operator="^">^</button>
+            </div>
+
+            <!-- Function Row 1: Advanced Functions -->
+            <div class="keyboard-row">
+                <button class="btn function-btn" data-function="sin">sin</button>
+                <button class="btn function-btn" data-function="cos">cos</button>
+                <button class="btn function-btn" data-function="tan">tan</button>
+                <button class="btn function-btn" data-function="log">log</button>
+                <button class="btn function-btn" data-function="ln">ln</button>
+            </div>
+
+            <!-- Function Row 2: Inverse Functions -->
+            <div class="keyboard-row">
+                <button class="btn function-btn" data-function="asin">asin</button>
+                <button class="btn function-btn" data-function="acos">acos</button>
+                <button class="btn function-btn" data-function="atan">atan</button>
+                <button class="btn function-btn" data-function="log2">log₂</button>
+                <button class="btn function-btn" data-function="sqrt">√</button>
+            </div>
+
+            <!-- Function Row 2b: Additional Trigonometric Functions -->
+            <div class="keyboard-row">
+                <button class="btn function-btn" data-function="sec">sec</button>
+                <button class="btn function-btn" data-function="csc">csc</button>
+                <button class="btn function-btn" data-function="cot">cot</button>
+                <button class="btn operator-btn" data-operator="^">^</button>
+                <button class="btn bracket-btn" data-bracket="(">(</button>
+            </div>
+
+            <!-- Function Row 3: Advanced Math -->
+            <div class="keyboard-row">
+                <button class="btn function-btn" data-function="cbrt">∛</button>
+                <button class="btn function-btn" data-function="abs">|x|</button>
+                <button class="btn function-btn" data-function="factorial">!</button>
+                <button class="btn function-btn" data-function="percent">%</button>
+                <button class="btn function-btn" data-function="mod">mod</button>
+            </div>
+
+            <!-- Constants and Greek Letters Row -->
+            <div class="keyboard-row">
+                <button class="btn constant-btn" data-constant="pi">π</button>
+                <button class="btn constant-btn" data-constant="e">e</button>
+                <button class="btn constant-btn" data-constant="theta">θ</button>
+                <button class="btn constant-btn" data-constant="alpha">α</button>
+                <button class="btn constant-btn" data-constant="beta">β</button>
+            </div>
+
+            <!-- Additional Functions Row -->
+            <div class="keyboard-row">
+                <button class="btn function-btn" data-function="sec">sec</button>
+                <button class="btn function-btn" data-function="csc">csc</button>
+                <button class="btn function-btn" data-function="cot">cot</button>
+                <button class="btn function-btn" data-function="nthroot">ⁿ√</button>
+                <button class="btn bracket-btn" data-bracket="]">]</button>
+            </div>
+
+            <!-- Variables and Brackets Row -->
+            <div class="keyboard-row">
+                <button class="btn variable-btn" data-variable="x">x</button>
+                <button class="btn variable-btn" data-variable="y">y</button>
+                <button class="btn bracket-btn" data-bracket="(">(</button>
+                <button class="btn bracket-btn" data-bracket=")">)</button>
+                <button class="btn bracket-btn" data-bracket="[">[</button>
+            </div>
+
+            <!-- Numbers Row 1 -->
+            <div class="keyboard-row">
+                <button class="btn operator-btn" data-operator="/">/</button>
+                <button class="btn number-btn" data-number="7">7</button>
+                <button class="btn number-btn" data-number="8">8</button>
+                <button class="btn number-btn" data-number="9">9</button>
+                <button class="btn operator-btn" data-operator="*">×</button>
+            </div>
+
+            <!-- Numbers Row 2 -->
+            <div class="keyboard-row">
+                <button class="btn operator-btn" data-operator="-">−</button>
+                <button class="btn number-btn" data-number="4">4</button>
+                <button class="btn number-btn" data-number="5">5</button>
+                <button class="btn number-btn" data-number="6">6</button>
+                <button class="btn operator-btn" data-operator="+">+</button>
+            </div>
+
+            <!-- Numbers Row 3 -->
+            <div class="keyboard-row">
+                <button class="btn decimal-btn" data-decimal=".">.</button>
+                <button class="btn number-btn" data-number="1">1</button>
+                <button class="btn number-btn" data-number="2">2</button>
+                <button class="btn number-btn" data-number="3">3</button>
+                <button class="btn equals-btn" id="equalsBtn">=</button>
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="keyboard-row">
+                <button class="btn number-btn" data-number="0">0</button>
+                <button class="btn bracket-btn" data-bracket="(">(</button>
+                <button class="btn bracket-btn" data-bracket=")">)</button>
+                <button class="btn variable-btn" data-variable="x">x</button>
+                <button class="btn variable-btn" data-variable="y">y</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculus Operations Modal -->
+    <div class="modal" id="calculusModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="calculusTitle">Calculus Operation</h3>
+                <button class="close-btn" id="closeCalculusModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="calculus-input-section">
+                    <label for="functionInput">Function f(x):</label>
+                    <input type="text" id="functionInput" placeholder="e.g., x^2 + 3*x + 1" />
+                </div>
+
+                <div class="calculus-params" id="calculusParams">
+                    <!-- Dynamic parameters will be inserted here -->
+                </div>
+
+                <div class="calculus-buttons">
+                    <button class="btn primary-btn" id="calculateCalculus">Calculate</button>
+                    <button class="btn secondary-btn" id="cancelCalculus">Cancel</button>
+                </div>
+
+                <div class="calculus-result" id="calculusResult" style="display: none;">
+                    <h4>Result:</h4>
+                    <div class="latex-result" id="calculusLatexResult"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graph Modal -->
+    <div class="modal" id="graphModal" style="display: none;">
+        <div class="modal-content graph-modal">
+            <div class="modal-header">
+                <h3>Function Grapher</h3>
+                <button class="close-btn" id="closeGraphModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="graph-controls">
+                    <div class="graph-input-section">
+                        <label for="graphFunctionInput">Function f(x):</label>
+                        <input type="text" id="graphFunctionInput" placeholder="e.g., sin(x), x^2, log(x)" />
+                    </div>
+
+                    <div class="graph-range-section">
+                        <label>Range:</label>
+                        <div class="range-inputs">
+                            <input type="number" id="xMin" placeholder="x min" value="-10" />
+                            <input type="number" id="xMax" placeholder="x max" value="10" />
+                            <input type="number" id="yMin" placeholder="y min" value="-10" />
+                            <input type="number" id="yMax" placeholder="y max" value="10" />
+                        </div>
+                    </div>
+
+                    <div class="graph-buttons">
+                        <button class="btn primary-btn" id="plotGraph">Plot Graph</button>
+                        <button class="btn secondary-btn" id="clearGraph">Clear</button>
+                    </div>
+                </div>
+
+                <div class="graph-container">
+                    <canvas id="graphCanvas" width="600" height="400"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Math.js is already loaded in the head -->
+
+    <script src="script.js"></script>
+</body>
+</html>

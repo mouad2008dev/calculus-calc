@@ -1,0 +1,959 @@
+/* CSS Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* CSS Custom Properties for Theming */
+:root {
+    /* Light Theme Colors */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #e9ecef;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --border-color: #dee2e6;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --accent-color: #007bff;
+    --error-color: #dc3545;
+    --success-color: #28a745;
+    
+    /* Button Colors */
+    --btn-number: #f8f9fa;
+    --btn-operator: #e9ecef;
+    --btn-function: #007bff;
+    --btn-equals: #28a745;
+    --btn-clear: #dc3545;
+    --btn-hover: rgba(0, 0, 0, 0.05);
+    --btn-active: rgba(0, 0, 0, 0.1);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --bg-tertiary: #404040;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0b0;
+    --border-color: #404040;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --accent-color: #4dabf7;
+    --error-color: #ff6b6b;
+    --success-color: #51cf66;
+    
+    --btn-number: #2d2d2d;
+    --btn-operator: #404040;
+    --btn-function: #4dabf7;
+    --btn-equals: #51cf66;
+    --btn-clear: #ff6b6b;
+    --btn-hover: rgba(255, 255, 255, 0.1);
+    --btn-active: rgba(255, 255, 255, 0.2);
+}
+
+/* Body and Main Container */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.calculator-container {
+    width: 100%;
+    max-width: 480px;
+    background-color: var(--bg-secondary);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px var(--shadow-color);
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+/* Header */
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.calculator-header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.header-controls {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.angle-mode-toggle {
+    background: var(--btn-function);
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 44px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.angle-mode-toggle:hover {
+    filter: brightness(1.1);
+    transform: scale(1.05);
+}
+
+.angle-mode-toggle:active {
+    transform: scale(0.95);
+}
+
+.angle-mode-toggle.radian {
+    background: var(--btn-clear);
+}
+
+.theme-toggle {
+    background: var(--btn-operator);
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.theme-toggle:hover {
+    background: var(--btn-hover);
+    transform: scale(1.05);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+/* Display Container */
+.display-container {
+    background-color: var(--bg-tertiary);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    min-height: 120px;
+    border: 1px solid var(--border-color);
+}
+
+.input-display, .output-display {
+    margin-bottom: 0.5rem;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.latex-input, .latex-output {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    word-break: break-all;
+    text-align: right;
+    width: 100%;
+}
+
+.latex-output {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+.error-display {
+    background-color: var(--error-color);
+    color: white;
+    padding: 0.5rem;
+    border-radius: 6px;
+    margin-top: 0.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* Keyboard Container */
+.keyboard-container {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.keyboard-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.5rem;
+}
+
+/* Button Base Styles */
+.btn {
+    min-height: 44px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px var(--shadow-color);
+}
+
+/* Button Type Styles */
+.number-btn, .decimal-btn {
+    background-color: var(--btn-number);
+    color: var(--text-primary);
+}
+
+.operator-btn, .bracket-btn {
+    background-color: var(--btn-operator);
+    color: var(--text-primary);
+}
+
+.function-btn, .constant-btn, .variable-btn {
+    background-color: var(--btn-function);
+    color: white;
+    font-size: 0.9rem;
+}
+
+.equals-btn {
+    background-color: var(--btn-equals);
+    color: white;
+    font-weight: 600;
+}
+
+.clear-btn, .backspace-btn {
+    background-color: var(--btn-clear);
+    color: white;
+}
+
+/* Hover Effects */
+.btn:hover {
+    filter: brightness(1.1);
+}
+
+.btn:active {
+    filter: brightness(0.9);
+}
+
+/* Responsive Design */
+
+/* Mobile First (320px+) */
+@media (max-width: 480px) {
+    .calculator-container {
+        padding: 1rem;
+        margin: 0.5rem;
+    }
+
+    .calculator-header h1 {
+        font-size: 1.25rem;
+    }
+
+    .header-controls {
+        gap: 0.25rem;
+    }
+
+    .angle-mode-toggle {
+        font-size: 0.7rem;
+        padding: 0.4rem 0.6rem;
+        min-width: 40px;
+        height: 28px;
+    }
+
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .btn {
+        min-height: 48px;
+        font-size: 0.9rem;
+    }
+
+    .keyboard-row {
+        gap: 0.4rem;
+    }
+
+    .latex-input, .latex-output {
+        font-size: 1rem;
+    }
+
+    .latex-output {
+        font-size: 1.2rem;
+    }
+}
+
+/* Tablet (768px+) */
+@media (min-width: 768px) {
+    .calculator-container {
+        max-width: 520px;
+        padding: 2rem;
+    }
+    
+    .btn {
+        min-height: 50px;
+        font-size: 1.1rem;
+    }
+    
+    .latex-input, .latex-output {
+        font-size: 1.3rem;
+    }
+    
+    .latex-output {
+        font-size: 1.5rem;
+    }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 1024px) {
+    .calculator-container {
+        max-width: 560px;
+    }
+    
+    .btn {
+        min-height: 52px;
+        font-size: 1.2rem;
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+}
+
+/* Accessibility */
+.btn:focus {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* Animation for theme transition */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* MathJax styling */
+.MathJax {
+    color: inherit !important;
+}
+
+/* Loading state */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Button press animation */
+@keyframes buttonPress {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+.btn.pressed {
+    animation: buttonPress 0.1s ease-in-out;
+}
+
+/* Error shake animation */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.error-display.shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+/* Improved focus styles for accessibility */
+.btn:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 1px var(--bg-primary);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: #000000;
+        --shadow-color: rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="dark"] {
+        --border-color: #ffffff;
+        --shadow-color: rgba(255, 255, 255, 0.3);
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* Advanced Panel Styles */
+.advanced-panel {
+    background-color: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.panel-header h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+}
+
+.close-panel-btn {
+    background: var(--btn-clear);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.operation-group {
+    margin-bottom: 1rem;
+}
+
+.operation-group h4 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.operation-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.calculus-btn {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    min-width: 60px;
+}
+
+.calculus-btn:hover {
+    filter: brightness(1.1);
+}
+
+.calculus-btn.active {
+    background-color: var(--btn-equals);
+}
+
+.operation-input {
+    margin-top: 1rem;
+}
+
+.operation-input label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.operation-input input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.operation-input input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.input-params {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.input-params input {
+    margin-bottom: 0;
+}
+
+.calculate-btn {
+    background-color: var(--btn-equals);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.calculus-result {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: var(--bg-tertiary);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.calculus-result h4 {
+    margin: 0 0 0.5rem 0;
+    color: var(--text-primary);
+}
+
+.result-display {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.special-btn {
+    background-color: var(--accent-color);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.special-btn:hover {
+    filter: brightness(1.1);
+}
+
+/* Responsive adjustments for advanced panel */
+@media (max-width: 480px) {
+    .advanced-panel {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .operation-buttons {
+        gap: 0.25rem;
+    }
+
+    .calculus-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+        min-width: 50px;
+    }
+
+    .input-params {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Print styles */
+@media print {
+    .calculator-container {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+
+    .theme-toggle, .advanced-panel {
+        display: none;
+    }
+}
+
+/* Calculus and Graph Features Styles */
+
+/* Calculus button styles */
+.calculus-btn {
+    background: linear-gradient(135deg, #8b5cf6, #a855f7);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.calculus-btn:hover {
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    transform: translateY(-1px);
+}
+
+.graph-btn {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.graph-btn:hover {
+    background: linear-gradient(135deg, #047857, #065f46);
+    transform: translateY(-1px);
+}
+
+.calculus-toggle-btn {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+.calculus-toggle-btn:hover {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    transform: translateY(-1px);
+}
+
+/* Modal styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal.show {
+    opacity: 1;
+}
+
+.modal-content {
+    background: var(--bg-primary);
+    border-radius: 16px;
+    box-shadow: 0 20px 40px var(--shadow-color);
+    max-width: 600px;
+    width: 90%;
+    max-height: 90%;
+    overflow-y: auto;
+    animation: modalSlideIn 0.3s ease;
+}
+
+.modal-content.graph-modal {
+    max-width: 800px;
+    width: 95%;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(-30px) scale(0.95);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h3 {
+    color: var(--text-primary);
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+/* Calculus modal styles */
+.calculus-input-section {
+    margin-bottom: 20px;
+}
+
+.calculus-input-section label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.calculus-input-section input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 16px;
+    transition: border-color 0.2s ease;
+}
+
+.calculus-input-section input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.calculus-params {
+    margin-bottom: 20px;
+}
+
+.param-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.param-row label {
+    min-width: 80px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.param-row input {
+    flex: 1;
+    padding: 8px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.calculus-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.primary-btn {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.primary-btn:hover {
+    background: var(--btn-function);
+    transform: translateY(-1px);
+}
+
+.secondary-btn {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.secondary-btn:hover {
+    background: var(--bg-secondary);
+}
+
+.calculus-result {
+    padding: 20px;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-color);
+}
+
+.calculus-result h4 {
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.latex-result {
+    font-size: 1.2em;
+    color: var(--text-primary);
+}
+
+/* Graph modal styles */
+.graph-controls {
+    margin-bottom: 20px;
+}
+
+.graph-input-section {
+    margin-bottom: 15px;
+}
+
+.graph-range-section {
+    margin-bottom: 15px;
+}
+
+.graph-range-section label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.range-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+}
+
+.range-inputs input {
+    padding: 8px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.graph-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.graph-container {
+    display: flex;
+    justify-content: center;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+#graphCanvas {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 100%;
+    height: auto;
+}
+
+/* Responsive design for new features */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        margin: 10px;
+    }
+
+    .calculus-buttons,
+    .graph-buttons {
+        flex-direction: column;
+    }
+
+    .param-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .param-row label {
+        min-width: auto;
+        margin-bottom: 5px;
+    }
+
+    .range-inputs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #graphCanvas {
+        width: 100%;
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .keyboard-row.calculus-row,
+    .keyboard-row.graph-row {
+        flex-wrap: wrap;
+    }
+
+    .calculus-btn,
+    .graph-btn,
+    .calculus-toggle-btn {
+        flex: 1;
+        min-width: 80px;
+    }
+
+    .range-inputs {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Dark theme adjustments for new features */
+[data-theme="dark"] .modal {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+[data-theme="dark"] #graphCanvas {
+    background: #2d2d2d;
+    border: 1px solid var(--border-color);
+}
